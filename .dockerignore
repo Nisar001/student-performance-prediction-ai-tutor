@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+.env
+.venv/
+pytest_cache/
+.pytest_cache/
+.git/
+.github/
+.gitignore
+
+logs/
+node_modules/
+
+# Data artifacts
+student_ai_tutor.db
+data/uploads/
+data/reports/
+models/saved_models/
+models/registry/

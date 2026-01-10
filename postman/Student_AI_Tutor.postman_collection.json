@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Student AI Tutor API",
+    "description": "API for AI-powered student performance prediction and personalized tutoring",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Check if API is running"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@school.com\",\n  \"grade_level\": 10,\n  \"attendance_rate\": 85.5,\n  \"study_hours_per_week\": 15.0,\n  \"previous_score\": 78.0,\n  \"class_participation\": 75.0,\n  \"assignment_completion\": 90.0,\n  \"behavioral_score\": 82.0,\n  \"sleep_hours\": 7.5,\n  \"practice_tests_completed\": 12\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/students/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "students", ""]
+            },
+            "description": "Create a new student record"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "students", "{{student_id}}"]
+            },
+            "description": "Retrieve a specific student's details"
+          },
+          "response": []
+        },
+        {
+          "name": "List All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/students/?skip=0&limit=100",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "students", ""],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Get all active students"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attendance_rate\": 88.0,\n  \"study_hours_per_week\": 18.0,\n  \"class_participation\": 80.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "students", "{{student_id}}"]
+            },
+            "description": "Update student information"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "students", "{{student_id}}"]
+            },
+            "description": "Delete (soft delete) a student record"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Predictions",
+      "item": [
+        {
+          "name": "Predict Performance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"{{student_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/predictions/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "predictions", ""]
+            },
+            "description": "Predict student's performance score and risk level"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/predictions/analytics/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "predictions", "analytics", "{{student_id}}"]
+            },
+            "description": "Get performance analytics and insights for a student"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AI Tutor",
+      "item": [
+        {
+          "name": "Chat with Tutor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"{{student_id}}\",\n  \"message\": \"How can I improve my math skills?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tutor/chat",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tutor", "chat"]
+            },
+            "description": "Chat with AI tutor for personalized learning support"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Personalized Feedback",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/tutor/feedback/{{student_id}}?predicted_score=75.5&risk_level=low",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tutor", "feedback", "{{student_id}}"],
+              "query": [
+                {
+                  "key": "predicted_score",
+                  "value": "75.5"
+                },
+                {
+                  "key": "risk_level",
+                  "value": "low"
+                }
+              ]
+            },
+            "description": "Get personalized AI-generated feedback for a student"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "student_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

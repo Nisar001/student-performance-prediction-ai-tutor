@@ -1,0 +1,972 @@
+{
+  "info": {
+    "name": "Student Performance AI Tutor - Complete API Collection",
+    "description": "Comprehensive REST API for AI-powered student performance prediction, advanced analytics, and personalized tutoring system. Enterprise-grade educational intelligence platform with 30+ endpoints covering EDA, ML models, explainability, tutoring, and reporting.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "ai-tutor-complete-api-v1"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{BEARER_TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. System & Health",
+      "description": "System health and status endpoints",
+      "item": [
+        {
+          "name": "Health Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/health",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Check if API is running and healthy"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. EDA & Insights",
+      "description": "Exploratory Data Analysis (EDA) and AI-Generated Insights. Upload datasets, analyze patterns, generate executive summaries, detect anomalies and bias.",
+      "item": [
+        {
+          "name": "2.1 Upload & Analyze Dataset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "multipart/form-data"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "student_data.csv",
+                  "description": "CSV file with student data (columns: name, attendance_rate, study_hours_per_week, assignment_completion, class_participation, estimated_score, etc.)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/upload-and-analyze",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "upload-and-analyze"]
+            },
+            "description": "Upload CSV file and run comprehensive exploratory data analysis. Returns dataset_id for use in subsequent requests."
+          },
+          "response": []
+        },
+        {
+          "name": "2.2 Get EDA Analysis Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/analysis/{{DATASET_ID}}?include_clustering=true&include_risk_analysis=true",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "analysis", "{{DATASET_ID}}"],
+              "query": [
+                {
+                  "key": "include_clustering",
+                  "value": "true",
+                  "description": "Include K-means clustering results"
+                },
+                {
+                  "key": "include_risk_analysis",
+                  "value": "true",
+                  "description": "Include risk group analysis"
+                }
+              ]
+            },
+            "description": "Retrieve comprehensive EDA results including descriptive statistics, distributions, correlations, outliers, clustering, and risk analysis."
+          },
+          "response": []
+        },
+        {
+          "name": "2.3 Generate AI Insights",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"audience\": \"management\",\n  \"include_alerts\": true,\n  \"include_patterns\": true,\n  \"include_bias_analysis\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/insights/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "insights", "{{DATASET_ID}}"]
+            },
+            "description": "Generate Gemini-powered AI insights from EDA results. Supports multiple audiences: management, teacher, student."
+          },
+          "response": []
+        },
+        {
+          "name": "2.4 Data Quality Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/data-quality/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "data-quality", "{{DATASET_ID}}"]
+            },
+            "description": "Get detailed data quality assessment including missing values, outliers, and recommendations (0-100 quality score)."
+          },
+          "response": []
+        },
+        {
+          "name": "2.5 Correlation Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/correlation-analysis/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "correlation-analysis", "{{DATASET_ID}}"]
+            },
+            "description": "Get correlation matrix, high correlation pairs, and VIF estimates for multicollinearity assessment."
+          },
+          "response": []
+        },
+        {
+          "name": "2.6 Risk Groups Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/risk-groups/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "risk-groups", "{{DATASET_ID}}"]
+            },
+            "description": "Get student risk segmentation (Low/Medium/High) with at-risk count and intervention recommendations."
+          },
+          "response": []
+        },
+        {
+          "name": "2.7 Student Clustering",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/eda/student-clustering/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "eda", "student-clustering", "{{DATASET_ID}}"]
+            },
+            "description": "Get K-means clustering results (4 clusters) with cluster characteristics and centroids."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. ML Models",
+      "description": "Machine Learning endpoints for training, hyperparameter tuning, model comparison, and ensemble methods.",
+      "item": [
+        {
+          "name": "3.1 Train Model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataset_id\": \"{{DATASET_ID}}\",\n  \"task_type\": \"regression\",\n  \"target_column\": \"estimated_score\",\n  \"test_size\": 0.2,\n  \"enable_tuning\": true,\n  \"enable_ensemble\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/train",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "train"]
+            },
+            "description": "Train ML model with cross-validation, hyperparameter tuning, and ensemble. Returns model_id for future predictions."
+          },
+          "response": []
+        },
+        {
+          "name": "3.2 Cross-Validation Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/cross-validation/{{DATASET_ID}}/regression",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "cross-validation", "{{DATASET_ID}}", "regression"]
+            },
+            "description": "Get K-fold cross-validation results with metrics for each model (RandomForest, GradientBoosting, Ridge)."
+          },
+          "response": []
+        },
+        {
+          "name": "3.3 Hyperparameter Tuning",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataset_id\": \"{{DATASET_ID}}\",\n  \"task_type\": \"regression\",\n  \"target_column\": \"estimated_score\",\n  \"model_type\": \"random_forest\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/hyperparameter-tuning",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "hyperparameter-tuning"]
+            },
+            "description": "Run GridSearchCV hyperparameter tuning. Supports: random_forest, gradient_boosting, ridge, logistic_regression."
+          },
+          "response": []
+        },
+        {
+          "name": "3.4 Model Comparison",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/comparison/{{DATASET_ID}}/regression",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "comparison", "{{DATASET_ID}}", "regression"]
+            },
+            "description": "Compare all models head-to-head with metrics (RMSE, R², MAE for regression; Accuracy, Precision, Recall, F1 for classification)."
+          },
+          "response": []
+        },
+        {
+          "name": "3.5 Ensemble Model Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/ensemble/{{DATASET_ID}}/regression",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "ensemble", "{{DATASET_ID}}", "regression"]
+            },
+            "description": "Get VotingRegressor/Classifier results combining RandomForest, GradientBoosting, and Ridge/LogisticRegression."
+          },
+          "response": []
+        },
+        {
+          "name": "3.6 Feature Importance Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_type\": \"regression\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/feature-importance/{{DATASET_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "feature-importance", "{{DATASET_ID}}"]
+            },
+            "description": "Get multi-method feature importance: tree-based, permutation-based, correlation-based, mutual information, and aggregate."
+          },
+          "response": []
+        },
+        {
+          "name": "3.7 Model Information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/models/model-info/{{MODEL_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "models", "model-info", "{{MODEL_ID}}"]
+            },
+            "description": "Retrieve trained model metadata, hyperparameters, and performance metrics."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Explainable AI (XAI)",
+      "description": "Model interpretability with SHAP-style explanations, confidence scores, and counterfactual analysis.",
+      "item": [
+        {
+          "name": "4.1 Prediction Explanation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/prediction/{{MODEL_ID}}/0?student_name=John%20Doe&task_type=regression",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "prediction", "{{MODEL_ID}}", "0"],
+              "query": [
+                {
+                  "key": "student_name",
+                  "value": "John Doe",
+                  "description": "Student's name for personalization"
+                },
+                {
+                  "key": "task_type",
+                  "value": "regression",
+                  "description": "regression or classification"
+                }
+              ]
+            },
+            "description": "Get SHAP-style feature contribution explanation for a single prediction with local interpretation."
+          },
+          "response": []
+        },
+        {
+          "name": "4.2 Global Feature Importance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/global-importance/{{MODEL_ID}}?task_type=regression",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "global-importance", "{{MODEL_ID}}"],
+              "query": [
+                {
+                  "key": "task_type",
+                  "value": "regression"
+                }
+              ]
+            },
+            "description": "Get top 5 features that drive overall model predictions (global interpretability)."
+          },
+          "response": []
+        },
+        {
+          "name": "4.3 Student-Readable Explanation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model_id\": \"{{MODEL_ID}}\",\n  \"sample_index\": 0,\n  \"student_name\": \"John Doe\",\n  \"predicted_value\": 85.5,\n  \"task_type\": \"regression\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/student-explanation",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "student-explanation"]
+            },
+            "description": "Get motivational, student-friendly explanation highlighting strengths and areas for improvement."
+          },
+          "response": []
+        },
+        {
+          "name": "4.4 Teacher-Readable Explanation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model_id\": \"{{MODEL_ID}}\",\n  \"sample_index\": 0,\n  \"student_name\": \"John Doe\",\n  \"predicted_value\": 85.5,\n  \"task_type\": \"regression\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/teacher-explanation",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "teacher-explanation"]
+            },
+            "description": "Get teacher-focused explanation with specific intervention recommendations for the student."
+          },
+          "response": []
+        },
+        {
+          "name": "4.5 AI-Powered Explanation (Gemini)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model_id\": \"{{MODEL_ID}}\",\n  \"sample_index\": 0,\n  \"student_name\": \"John Doe\",\n  \"predicted_value\": 85.5,\n  \"audience\": \"student\",\n  \"task_type\": \"regression\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/ai-powered-explanation",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "ai-powered-explanation"]
+            },
+            "description": "Generate Gemini-powered AI explanation tailored to student or teacher audience. Falls back to templates if API unavailable."
+          },
+          "response": []
+        },
+        {
+          "name": "4.6 Counterfactual Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_score\": 90.0\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/counterfactual/{{MODEL_ID}}/0",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "counterfactual", "{{MODEL_ID}}", "0"]
+            },
+            "description": "Get what-if scenarios: what changes are needed to reach target score (feature-level recommendations)."
+          },
+          "response": []
+        },
+        {
+          "name": "4.7 Confidence Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/explain/confidence-analysis/{{MODEL_ID}}/0",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "explain", "confidence-analysis", "{{MODEL_ID}}", "0"]
+            },
+            "description": "Get prediction confidence score and uncertainty estimates (High/Medium/Low reliability)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. AI Tutor",
+      "description": "Personalized learning with study plans, behavior analysis, adaptive recommendations, and AI coaching.",
+      "item": [
+        {
+          "name": "5.1 Generate Study Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_name\": \"John Doe\",\n  \"predicted_score\": 75.0,\n  \"weak_areas\": [\"Algebra\", \"Geometry\"],\n  \"strong_areas\": [\"Arithmetic\"],\n  \"time_available_hours\": 10\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tutor/study-plan",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tutor", "study-plan"]
+            },
+            "description": "Generate personalized 4-week study plan with daily schedule, milestones, study techniques, and resources."
+          },
+          "response": []
+        },
+        {
+          "name": "5.2 Behavior Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_name\": \"John Doe\",\n  \"attendance_rate\": 92.0,\n  \"class_participation\": 78.0,\n  \"assignment_completion\": 88.0,\n  \"study_hours_per_week\": 12.0\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tutor/behavior-analysis",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tutor", "behavior-analysis"]
+            },
+            "description": "Analyze student learning behavior to identify patterns, learning style, pacing needs, and motivation level."
+          },
+          "response": []
+        },
+        {
+          "name": "5.3 Adaptive Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_name\": \"John Doe\",\n  \"predicted_score\": 75.0,\n  \"weak_areas\": [\"Algebra\", \"Geometry\"],\n  \"strong_areas\": [\"Arithmetic\"],\n  \"attendance_rate\": 92.0,\n  \"class_participation\": 78.0,\n  \"assignment_completion\": 88.0,\n  \"study_hours_per_week\": 12.0\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tutor/adaptive-recommendations",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tutor", "adaptive-recommendations"]
+            },
+            "description": "Get personalized adaptive recommendations: immediate actions, weekly/monthly goals, resource suggestions, teacher/parent guidance."
+          },
+          "response": []
+        },
+        {
+          "name": "5.4 AI Tutor Message",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tutor/tutor-message/John%20Doe?current_topic=Algebra&predicted_score=75.0",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tutor", "tutor-message", "John Doe"],
+              "query": [
+                {
+                  "key": "current_topic",
+                  "value": "Algebra",
+                  "description": "Topic student is currently studying"
+                },
+                {
+                  "key": "predicted_score",
+                  "value": "75.0",
+                  "description": "Student's predicted/current score"
+                }
+              ]
+            },
+            "description": "Get personalized, motivational coaching message from AI tutor for the current topic with study tips."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Reports & Analytics",
+      "description": "Comprehensive reporting with student reports, class analytics, institutional summaries, and improvement roadmaps.",
+      "item": [
+        {
+          "name": "6.1 Student Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_name\": \"John Doe\",\n  \"current_score\": 72.0,\n  \"predicted_score\": 82.0,\n  \"weak_areas\": [\"Algebra\", \"Geometry\"],\n  \"strong_areas\": [\"Arithmetic\"],\n  \"format\": \"json\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/reports/student",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "reports", "student"]
+            },
+            "description": "Generate comprehensive individual student report with executive summary, performance analysis, explanations, action items, and resources."
+          },
+          "response": []
+        },
+        {
+          "name": "6.2 Class Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_name\": \"Advanced Algebra\",\n  \"dataset_id\": \"{{DATASET_ID}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/reports/class",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "reports", "class"]
+            },
+            "description": "Generate class-wide analytics report with performance distribution, risk analysis, key metrics, and teacher recommendations."
+          },
+          "response": []
+        },
+        {
+          "name": "6.3 Improvement Roadmap",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/reports/improvement-roadmap/John%20Doe?current_score=72.0&predicted_score=82.0&weak_areas=Algebra&weak_areas=Geometry",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "reports", "improvement-roadmap", "John Doe"],
+              "query": [
+                {
+                  "key": "current_score",
+                  "value": "72.0"
+                },
+                {
+                  "key": "predicted_score",
+                  "value": "82.0"
+                },
+                {
+                  "key": "weak_areas",
+                  "value": "Algebra"
+                },
+                {
+                  "key": "weak_areas",
+                  "value": "Geometry"
+                }
+              ]
+            },
+            "description": "Get 4-phase improvement roadmap (Foundation, Skill Building, Integration, Mastery) with milestones and contingency plans."
+          },
+          "response": []
+        },
+        {
+          "name": "6.4 AI Insights Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/reports/ai-insights/John%20Doe?predicted_score=82.0&current_score=72.0&weak_areas=Algebra&weak_areas=Geometry",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "reports", "ai-insights", "John Doe"],
+              "query": [
+                {
+                  "key": "predicted_score",
+                  "value": "82.0"
+                },
+                {
+                  "key": "current_score",
+                  "value": "72.0"
+                },
+                {
+                  "key": "weak_areas",
+                  "value": "Algebra"
+                },
+                {
+                  "key": "weak_areas",
+                  "value": "Geometry"
+                }
+              ]
+            },
+            "description": "Get AI-generated professional summary (300-400 words) of student's performance and recommendations from Gemini."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Legacy Endpoints",
+      "description": "Legacy CRUD operations for students and predictions management",
+      "item": [
+        {
+          "name": "7.1 Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@school.com\",\n  \"grade_level\": 10,\n  \"attendance_rate\": 85.5,\n  \"study_hours_per_week\": 15.0,\n  \"previous_score\": 78.0,\n  \"class_participation\": 75.0,\n  \"assignment_completion\": 90.0,\n  \"behavioral_score\": 82.0,\n  \"sleep_hours\": 7.5,\n  \"practice_tests_completed\": 12\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", ""]
+            },
+            "description": "Create a new student record in the database"
+          },
+          "response": []
+        },
+        {
+          "name": "7.2 Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/{{STUDENT_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", "{{STUDENT_ID}}"]
+            },
+            "description": "Retrieve a specific student's details by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "7.3 List All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/?skip=0&limit=100",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", ""],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0",
+                  "description": "Number of records to skip (pagination)"
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "Maximum records to return"
+                }
+              ]
+            },
+            "description": "Get paginated list of all active students"
+          },
+          "response": []
+        },
+        {
+          "name": "7.4 Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"attendance_rate\": 88.0,\n  \"study_hours_per_week\": 16.0\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/{{STUDENT_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", "{{STUDENT_ID}}"]
+            },
+            "description": "Update student record with new information"
+          },
+          "response": []
+        },
+        {
+          "name": "7.5 Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/{{STUDENT_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", "{{STUDENT_ID}}"]
+            },
+            "description": "Delete a student record"
+          },
+          "response": []
+        },
+        {
+          "name": "7.6 Create Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": 1,\n  \"predicted_score\": 85.5,\n  \"model_used\": \"RandomForest\",\n  \"confidence\": 0.92\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/predictions/",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "predictions", ""]
+            },
+            "description": "Create a new prediction record"
+          },
+          "response": []
+        },
+        {
+          "name": "7.7 Get Prediction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/predictions/{{PREDICTION_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "predictions", "{{PREDICTION_ID}}"]
+            },
+            "description": "Retrieve a specific prediction by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "7.8 Get Student Predictions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/students/{{STUDENT_ID}}/predictions",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "students", "{{STUDENT_ID}}", "predictions"]
+            },
+            "description": "Get all predictions for a specific student"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Chat & Tutoring (Legacy)",
+      "description": "Legacy chat endpoints for tutor interaction",
+      "item": [
+        {
+          "name": "8.1 Send Chat Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": 1,\n  \"message\": \"How do I improve my algebra score?\",\n  \"topic\": \"algebra\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/chat",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "chat"]
+            },
+            "description": "Send message to AI tutor and get personalized response"
+          },
+          "response": []
+        },
+        {
+          "name": "8.2 Get Chat History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/chat/{{CONVERSATION_ID}}",
+              "protocol": "http",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "chat", "{{CONVERSATION_ID}}"]
+            },
+            "description": "Retrieve conversation history with AI tutor"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8000",
+      "type": "string",
+      "description": "Base URL of the API server (change to production URL for deployment)"
+    },
+    {
+      "key": "DATASET_ID",
+      "value": "dataset_001",
+      "type": "string",
+      "description": "Dataset ID returned after uploading a CSV file"
+    },
+    {
+      "key": "MODEL_ID",
+      "value": "model_20240101_120000",
+      "type": "string",
+      "description": "Model ID returned after training a model"
+    },
+    {
+      "key": "STUDENT_ID",
+      "value": "1",
+      "type": "string",
+      "description": "Student ID from database (use 7.2 Get Student by ID to find)"
+    },
+    {
+      "key": "PREDICTION_ID",
+      "value": "1",
+      "type": "string",
+      "description": "Prediction ID from database"
+    },
+    {
+      "key": "CONVERSATION_ID",
+      "value": "conv_001",
+      "type": "string",
+      "description": "Chat conversation ID"
+    },
+    {
+      "key": "BEARER_TOKEN",
+      "value": "your_token_here",
+      "type": "string",
+      "description": "Bearer token for authenticated requests (leave empty for public endpoints)"
+    }
+  ]
+}
